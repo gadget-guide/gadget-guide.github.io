@@ -285,6 +285,9 @@ def build(changelog_repo=None):
 
     # 지난 빌드의 생성물만 지운다(최상단에는 build.py 등 원본도 함께 있다).
     for old in OUT.glob("*.html"):
+        # 검색엔진 소유 확인 파일은 생성물이 아니라 그대로 둬야 한다
+        if old.name.startswith(("naver", "google")):
+            continue
         old.unlink()
     if (OUT / "manual-assets").exists():
         shutil.rmtree(OUT / "manual-assets")
